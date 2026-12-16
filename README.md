@@ -2,26 +2,34 @@
 
 [![npm](https://img.shields.io/npm/v/opencode-remote-desktop.svg)](https://www.npmjs.com/package/opencode-remote-desktop) [![license](https://img.shields.io/npm/l/opencode-remote-desktop.svg)](LICENSE) [![node](https://img.shields.io/node/v/opencode-remote-desktop.svg)](https://nodejs.org)
 
-An always-on Mac that OpenCode can drive, and that you can take over at any moment.
+**macOS computer-use & remote desktop host plugin for OpenCode** — native desktop control, signed-in browser automation, live human takeover over WebRTC, and 24/7 AI agent routines. · [中文文档](#中文文档)
 
-When OpenCode runs as a server on your Mac (mini, Studio or laptop), this plugin lets the agent work on **that machine**: it reuses the browser you are already signed in to, drives real desktop apps through the macOS accessibility tree, and keeps running routine work 24/7 even when no client is connected. When something needs a human (2FA, a QR login, Face ID, a payment password), the agent suspends itself, hands the screen and keyboard back to **you**, and picks up again once you press resume.
+Turn an always-on Mac (Mac mini, Mac Studio, or MacBook) into a dedicated **macOS AI agent host** that **OpenCode** can drive directly—and that you can take over from any desktop, browser, or phone at any moment.
 
-- Requirements: a macOS 13+ host, OpenCode 2.2.7+
-- Distribution: an OpenCode plugin — add its name to `plugins` in `opencode.json`
+When OpenCode runs as a server on your Mac, `opencode-remote-desktop` gives your agent full **computer use** on **that machine**: it reuses the browser you are already signed in to for **signed-in browser automation**, drives real macOS desktop apps through the accessibility tree, and runs **24/7 routines** even when no client is connected. Whenever a workflow hits a human-only step (2FA, QR login, Face ID, CAPTCHA, or a payment password), the agent suspends itself, hands the live screen and keyboard to **you** for **live human takeover**, and resumes automatically once you click resume.
+
+- **Requirements**: a macOS 13+ host, OpenCode 2.2.7+, Node.js 22+
+- **Distribution**: an OpenCode plugin on npm — add `opencode-remote-desktop` to `plugins` in `opencode.json`
+- **Quick links**: [Features](#features) · [Architecture](#architecture) · [Install](#install) · [Tools and commands](#tools-and-commands) · [Web console](#web-console) · [Security](#security)
 
 ---
 
 ## Features
 
-**Desktop automation** — locates elements through the macOS accessibility tree instead of guessing coordinates; input goes through AppleScript / CGEvent / clipboard writes and works with any input method.
+### Native macOS computer use & desktop automation
+Locates UI elements through the macOS accessibility tree instead of guessing pixel coordinates. Keyboard and pointer input go through AppleScript, CGEvent, and clipboard writes so it works reliably across any input method.
 
-**Signed-in browser reuse** — attaches to a running Edge or Chrome on the host by reading its CDP port from `DevToolsActivePort`, so cookies, accounts and extensions are already there.
+### Signed-in browser automation
+Attaches to your already-running Microsoft Edge or Google Chrome instance on the host by reading its Chrome DevTools Protocol (CDP) port from `DevToolsActivePort`, so your logged-in accounts, cookies, and extensions are available immediately without repeated logins.
 
-**Human takeover** — the agent calls `computer_request_takeover`; the session suspends and the live screen appears in the desktop app's side panel or in the web console on any device. When you are done, one click hands control back.
+### Live human takeover (WebRTC + Web Console)
+When an agent calls `computer_request_takeover`, the session suspends cleanly and streams the live screen to the OpenCode desktop app's Live Screen side panel or the standalone web console on any desktop or mobile browser. Once you finish 2FA or manual input, one click hands control back to the agent.
 
-**24/7 keep-awake and routines** — `caffeinate` holds the Mac awake while the agent works or waits for you, and releases it afterwards; a built-in scheduler dispatches sessions on Cron or interval.
+### 24/7 routines & keep-awake scheduling
+Uses `caffeinate` to keep the macOS AI agent host awake while work is active or awaiting takeover, then releases it automatically. A built-in `RoutineScheduler` dispatches recurring OpenCode sessions on Cron expressions or fixed intervals for unattended 24/7 routines.
 
-**One RPC surface** — everything goes through `BotRpc` (`POST <server>/api/rpc/bot/<method>`), so the desktop panel and the web console share one protocol that reuses the server's own password auth and remote tunnel. The plugin never opens a port of its own.
+### Single authenticated RPC surface
+All remote desktop streaming, input, and takeover control goes through `BotRpc` (`POST <server>/api/rpc/bot/<method>`), so the desktop panel and web console share one protocol that reuses the OpenCode server's own password auth and remote tunnel. The plugin never opens a listening port of its own.
 
 ---
 
@@ -216,9 +224,9 @@ MIT
 
 # 中文文档
 
-让 OpenCode 拥有一台**永远在线、AI 可驾驶、人可随时接管的真实 Mac**。
+**OpenCode 的 macOS 计算机操控（Computer Use）与远程桌面宿主插件**——让 OpenCode 拥有一台**永远在线、AI 可驾驶、人可随时接管的真实 Mac**。
 
-OpenCode 以服务端形式跑在你的 macOS 机器（Mac mini / Mac Studio / MacBook）上时，这个插件让 Agent 直接操控**这台你自己的电脑**：复用本机已登录的浏览器与账号，通过 macOS 无障碍树操作真实桌面应用，客户端断开也能 7×24 常驻执行例行任务。遇到只有人才能过的关卡（2FA、扫码登录、人脸识别、支付密码），AI 主动挂起，把屏幕与键鼠**交还给你**——在浏览器或手机上操作完，一键把控制权还给 AI。
+OpenCode 以服务端形式跑在你的 macOS 机器（Mac mini / Mac Studio / MacBook）上时，这个插件把 Mac 变成专属 **macOS AI Agent 宿主机**：复用本机已登录的浏览器与账号实现**登录态浏览器自动化**，通过 macOS 无障碍树操作真实桌面应用，客户端断开也能 7×24 常驻执行例行任务（24/7 routines）。遇到只有人才能过的关卡（2FA、扫码登录、人脸识别、支付密码），AI 主动挂起，把实时屏幕与键鼠**交还给你**——在浏览器或手机上完成人工接管后，一键把控制权还给 AI。
 
 - 运行环境：macOS 13+ 的宿主机 + OpenCode 2.2.7+
 - 打包形态：OpenCode 插件（`opencode.json` 的 `plugins` 里写插件名即可）

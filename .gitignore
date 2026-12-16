@@ -6,3 +6,4 @@ native/bot-host/target/
 *.log
 .bot-tmp/
 pages/
+worktree/
